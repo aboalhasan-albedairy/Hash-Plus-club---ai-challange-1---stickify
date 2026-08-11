@@ -1,0 +1,370 @@
+:root {
+    --bg: #181716;
+    --panel: #262320;
+    --panel-border: #3d3732;
+    --accent: #beaf9d;
+    --accent-hover: #a89a88;
+    --text: #f5ede6;
+    --text-muted: #a89d91;
+    --dark-text: #181716;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ---------------- الشاشة الرئيسية ---------------- */
+.landing-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.landing-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.hero-card {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    padding: 40px 30px;
+    border-radius: 24px;
+    text-align: center;
+    max-width: 440px;
+    width: 90%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    box-sizing: border-box;
+}
+
+/* معالجة أبعاد شعار Stikify PNG */
+.peel-sticker-wrapper {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.stikify-png-logo {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.3));
+    transition: transform 0.3s ease;
+}
+
+.stikify-png-logo:hover {
+    transform: scale(1.03);
+}
+
+.app-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.landing-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    font-size: 1rem;
+    padding: 14px;
+    background: var(--accent);
+    color: var(--dark-text);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+}
+
+.btn-text {
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+
+.btn-text:hover {
+    color: var(--accent);
+}
+
+/* ---------------- النافذة الانبثاقية (Modal) ---------------- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    padding: 32px 24px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    left: 18px;
+    font-size: 1.8rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: var(--accent);
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+/* معالجة أبعاد صندوق وشعار هاش بلس PNG */
+.hash-plus-logo-box {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hash-png-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.modal-body h3 {
+    font-size: 1.15rem;
+    color: var(--text);
+}
+
+.author-tag {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.author-tag span {
+    color: var(--accent);
+    font-weight: bold;
+    display: block;
+    margin-top: 4px;
+    direction: ltr;
+}
+
+/* ---------------- القائمة الجانبية ومساحة العمل ---------------- */
+.sidebar {
+    width: 320px;
+    background: var(--panel);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-left: 1px solid var(--panel-border);
+    z-index: 10;
+}
+
+h2 {
+    font-size: 1.4rem;
+    color: var(--accent);
+}
+
+.instructions {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid var(--panel-border);
+}
+
+.btn {
+    background: var(--accent);
+    color: var(--dark-text);
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: var(--accent-hover);
+}
+
+.btn-print {
+    background: #d97706;
+    color: #ffffff;
+    margin-top: auto;
+}
+
+.btn-print:hover {
+    background: #b45309;
+}
+
+.control-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+input[type="range"],
+input[type="color"] {
+    width: 100%;
+    cursor: pointer;
+}
+
+input[type="color"] {
+    border: 1px solid var(--panel-border);
+    background: transparent;
+    height: 38px;
+    border-radius: 6px;
+    padding: 2px;
+}
+
+input[type="range"] {
+    accent-color: var(--accent);
+}
+
+.workspace {
+    flex: 1;
+    padding: 40px;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #100f0e;
+}
+
+.a4-sheet {
+    width: 595px;
+    height: 842px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.sticker-item {
+    position: absolute;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.sticker-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.sticker-item.selected {
+    outline: 2px dashed var(--accent);
+}
+
+.resize-handle {
+    display: none;
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: var(--panel);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    bottom: -7px;
+    left: -7px;
+    cursor: nwse-resize;
+}
+
+.sticker-item.selected .resize-handle {
+    display: block;
+}
+
+@media print {
+    body { background: white; padding: 0; }
+    .landing-screen, .modal-overlay, .sidebar { display: none !important; }
+    .workspace { padding: 0; background: white; }
+    .a4-sheet { box-shadow: none; border-radius: 0; width: 100vw; height: 100vh; background: white; }
+    .sticker-item.selected { outline: none; }
+    .resize-handle { display: none !important; }
+}
